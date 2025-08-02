@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aprender Ciências</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6f2ff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background-color: #cce0ff;
+      padding: 10px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: #004080;
+      font-weight: bold;
+    }
+    section {
+      padding: 20px;
+    }
+    .ano, .quiz, .jogo {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    footer {
+      background-color: #004080;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* Quiz */
+    .pergunta {
+      margin-bottom: 10px;
+    }
+
+    /* Jogo */
+    .jogo-area {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+    .drag {
+      padding: 10px;
+      background-color: #cce0ff;
+      border: 1px solid #004080;
+      cursor: grab;
+    }
+    .dropzone {
+      padding: 20px;
+      border: 2px dashed #004080;
+      min-width: 120px;
+      min-height: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Aprender Ciências</h1>
+    <p>Explore conteúdos divertidos e educativos do 6º ao 9º ano</p>
+  </header>
+
+  <nav>
+    <a href="#6ano">6º Ano</a>
+    <a href="#7ano">7º Ano</a>
+    <a href="#8ano">8º Ano</a>
+    <a href="#9ano">9º Ano</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#jogo">Jogo</a>
+  </nav>
+
+  <section id="6ano" class="ano">
+    <h2>6º Ano</h2>
+    <ul>
+      <li>🌱 O que é Ciência?</li>
+      <li>🧪 Matéria e suas transformações</li>
+      <li>🌍 Terra e Universo</li>
+    </ul>
+  </section>
+
+  <section id="7ano" class="ano">
+    <h2>7º Ano</h2>
+    <ul>
+      <li>🌡️ Estados físicos da matéria</li>
+      <li>🦠 Seres vivos e microrganismos</li>
+      <li>🌿 Ecossistemas e cadeias alimentares</li>
+    </ul>
+  </section>
+
+  <section id="8ano" class="ano">
+    <h2>8º Ano</h2>
+    <ul>
+      <li>💨 Sistema respiratório</li>
+      <li>❤️ Sistema circulatório</li>
+      <li>🧬 Genética e hereditariedade</li>
+    </ul>
+  </section>
+
+  <section id="9ano" class="ano">
+    <h2>9º Ano</h2>
+    <ul>
+      <li>⚡ Eletricidade e energia</li>
+      <li>🔬 Química no dia a dia</li>
+      <li>🌎 Impactos ambientais</li>
+    </ul>
+  </section>
+
+  <!-- Quiz Interativo -->
+  <section id="quiz" class="quiz">
+    <h2>🧪 Quiz de Ciências</h2>
+    <div class="pergunta">
+      <p><strong>1. Qual planeta é conhecido como o planeta vermelho?</strong></p>
+      <button onclick="responder(this, 'errado')">Terra</button>
+      <button onclick="responder(this, 'certo')">Marte</button>
+      <button onclick="responder(this, 'errado')">Júpiter</button>
+    </div>
+
+    <div class="pergunta">
+      <p><strong>2. O que é fotossíntese?</strong></p>
+      <button onclick="responder(this, 'certo')">Processo em que plantas produzem seu alimento</button>
+      <button onclick="responder(this, 'errado')">Movimento da Lua</button>
+      <button onclick="responder(this, 'errado')">Digestão dos humanos</button>
+    </div>
+  </section>
+
+  <!-- Jogo Educativo -->
+  <section id="jogo" class="jogo">
+    <h2>🎮 Jogo: Monte o Sistema Solar</h2>
+    <p>Arraste o nome do planeta para o espaço correto:</p>
+    <div class="jogo-area">
+      <div class="drag" draggable="true" ondragstart="drag(event)" id="marte">Marte</div>
+      <div class="drag" draggable="true" ondragstart="drag(event)" id="terra">Terra</div>
+      <div class="drag" draggable="true" ondragstart="drag(event)" id="jupiter">Júpiter</div>
+
+      <div class="dropzone" ondrop="drop(event)" ondragover="allowDrop(event)">🌍 Planeta Azul</div>
+      <div class="dropzone" ondrop="drop(event)" ondragover="allowDrop(event)">🔥 Planeta Vermelho</div>
+      <div class="dropzone" ondrop="drop(event)" ondragover="allowDrop(event)">🌪️ Planeta Gigante</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Aprender Ciências. Desenvolvido com 💡 por Nathalia.</p>
+  </footer>
+
+  <script>
+    function responder(botao, resposta) {
+      if (resposta === 'certo') {
+        botao.style.backgroundColor = 'lightgreen';
+        alert('✅ Resposta correta!');
+      } else {
+        botao.style.backgroundColor = 'lightcoral';
+        alert('❌ Resposta errada. Tente novamente.');
+      }
+    }
+
+    function allowDrop(ev) {
+      ev.preventDefault();
+    }
+
+    function drag(ev) {
+      ev.dataTransfer.setData("text", ev.target.id);
+    }
+
+    function drop(ev) {
+      ev.preventDefault();
+      var data = ev.dataTransfer.getData("text");
+      ev.target.appendChild(document.getElementById(data));
+    }
+  </script>
+
+</body>
+</html>
